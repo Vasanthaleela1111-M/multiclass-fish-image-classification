@@ -300,12 +300,7 @@ elif page == "🐟 Fish Image Classification":
         st.stop()
 
    # IMAGE INPUT
-
-uploaded_file = st.file_uploader(
-    "Upload a fish image",
-    type=["jpg", "jpeg", "png"]
-)
-        uploaded_file = st.file_uploader(
+    uploaded_file = st.file_uploader(
             "Upload a fish image",
             type=["jpg", "jpeg", "png"]
         )
