@@ -46,7 +46,8 @@ class_names = [
 # LOAD CLASSIFICATION MODEL + UNKNOWN DETECTION
 # ==================================================
 HF_REPO_ID = "VasanthaleelaM/fish-classification-resnet50"
-MODEL_PATH = "resnet50_fish_classifier.h5"
+
+MODEL_FILENAME = "resnet50_fish_classifier.h5"
 OOD_PATH = "fish_ood_reference.npz"
 
 
