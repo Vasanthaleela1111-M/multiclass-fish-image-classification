@@ -299,35 +299,18 @@ elif page == "🐟 Fish Image Classification":
         st.error(f"Model loading failed: {e}")
         st.stop()
 
-    # IMAGE INPUT
+   # IMAGE INPUT
 
-    tab1, tab2 = st.tabs(
-        ["📁 Upload Image", "📷 Camera"]
-    )
-
-    with tab1:
-
+uploaded_file = st.file_uploader(
+    "Upload a fish image",
+    type=["jpg", "jpeg", "png"]
+)
         uploaded_file = st.file_uploader(
             "Upload a fish image",
             type=["jpg", "jpeg", "png"]
         )
 
-    with tab2:
-
-        camera_file = st.camera_input(
-            "Capture a fish image"
-        )
-
-    image_file = None
-
-    if uploaded_file is not None:
-
-        image_file = uploaded_file
-
-    elif camera_file is not None:
-
-        image_file = camera_file
-
+    image_file = uploaded_file
     
     # ==================================================
     # PREDICTION + UNKNOWN IMAGE DETECTION
