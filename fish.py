@@ -8,7 +8,7 @@ from PIL import Image
 from tensorflow.keras.models import load_model
 from tensorflow.keras.applications.resnet50 import preprocess_input
 from tensorflow.keras.models import Model
-
+from huggingface_hub import hf_hub_download
 # ==================================================
 # PAGE CONFIGURATION
 # ==================================================
@@ -45,7 +45,7 @@ class_names = [
 # ==================================================
 # LOAD CLASSIFICATION MODEL + UNKNOWN DETECTION
 # ==================================================
-
+HF_REPO_ID = "VasanthaleelaM/fish-classification-resnet50"
 MODEL_PATH = "resnet50_fish_classifier.h5"
 OOD_PATH = "fish_ood_reference.npz"
 
@@ -53,8 +53,21 @@ OOD_PATH = "fish_ood_reference.npz"
 @st.cache_resource
 def load_fish_assets():
 
+    # Download ResNet50 model from Hugging Face
+    model_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename=MODEL_FILENAME
+    )
+
+    # Download OOD reference file from Hugging Face
+    ood_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename=OOD_FILENAME
+    )
+
+    # Load ResNet50 model
     model = load_model(
-        MODEL_PATH,
+        model_path,
         compile=False
     )
 
@@ -63,7 +76,8 @@ def load_fish_assets():
         outputs=model.layers[-1].input
     )
 
-    reference = np.load(OOD_PATH)
+    # Load unknown detection reference
+    reference = np.load(ood_path)
 
     reference_classes = reference["class_names"].tolist()
 
@@ -268,17 +282,6 @@ elif page == "🐟 Fish Image Classification":
     )
 
     st.divider()
-
-    # CHECK MODEL FILE
-
-    if not os.path.exists(MODEL_PATH):
-
-        st.error(
-            "ResNet50 model file not found. "
-            "Please check the model file location."
-        )
-
-        st.stop()
 
     try:
         (
