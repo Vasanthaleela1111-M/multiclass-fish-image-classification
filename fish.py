@@ -48,7 +48,7 @@ class_names = [
 HF_REPO_ID = "VasanthaleelaM/fish-classification-resnet50"
 
 MODEL_FILENAME = "resnet50_fish_classifier.h5"
-OOD_PATH = "fish_ood_reference.npz"
+OOD_FILENAME = "fish_ood_reference.npz"
 
 
 @st.cache_resource
